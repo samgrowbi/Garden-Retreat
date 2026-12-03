@@ -478,5 +478,5 @@ export const BODY_SCULPTING_TREATMENT: TreatmentConfig = {
 export const FACELIFT_V2_TREATMENT: TreatmentConfig = {
   ...FACELIFT_TREATMENT,
   slug: "faceliftv2",
-  appointmentTypeId: "100387634",
+  appointmentTypeId: "101150711",
 };
