@@ -9,7 +9,7 @@ import { ExitIntentPopup } from "@/components/ExitIntentPopup";
 import { Toaster } from "sonner";
 import { useBookingNavigation } from "@/hooks/useBookingNavigation";
 import { TreatmentProvider } from "@/context/TreatmentContext";
-import { FACELIFT_TREATMENT } from "@/config/treatments";
+import { FACELIFT_TREATMENT, type TreatmentConfig } from "@/config/treatments";
 import { BRAND_NAME } from "@/config/brand";
 
 const Results = lazy(() => import("@/components/Results").then(m => ({ default: m.Results })));
@@ -69,8 +69,8 @@ const FaceliftInner = () => {
   );
 };
 
-const Facelift = () => (
-  <TreatmentProvider treatment={FACELIFT_TREATMENT}>
+const Facelift = ({ treatment = FACELIFT_TREATMENT }: { treatment?: TreatmentConfig }) => (
+  <TreatmentProvider treatment={treatment}>
     <FaceliftInner />
   </TreatmentProvider>
 );

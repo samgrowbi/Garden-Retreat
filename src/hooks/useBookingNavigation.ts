@@ -12,7 +12,7 @@ export function useBookingNavigation() {
       source: source ?? "unknown",
       path: typeof window !== "undefined" ? window.location.pathname : undefined,
     });
-    navigate(`/book/${treatment.slug}`);
+    navigate(treatment.bookingPath ?? `/book/${treatment.slug}`);
   };
 
   return { openBooking };

@@ -21,6 +21,8 @@ import CarbonPeeling from "./pages/CarbonPeeling";
 import Auth from "./pages/Auth";
 import Admin from "./pages/Admin";
 import Quiz from "./pages/Quiz";
+import BookingPage from "./components/BookingPage";
+import { HOMEPAGE_TREATMENT } from "./config/homepage";
 
 const queryClient = new QueryClient();
 
@@ -31,7 +33,7 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Facelift />} />
+          <Route path="/" element={<Facelift treatment={HOMEPAGE_TREATMENT} />} />
           <Route path="/facelift" element={<Facelift />} />
           <Route path="/faceliftv2" element={<FaceliftV2 />} />
           <Route path="/instant-lift" element={<Navigate to="/" replace />} />
@@ -41,6 +43,7 @@ const App = () => (
           <Route path="/carbon-peeling" element={<CarbonPeeling />} />
           <Route path="/book/led" element={<BookLed />} />
           <Route path="/book/facelift" element={<BookFacelift />} />
+          <Route path="/book/homepage" element={<BookingPage treatment={HOMEPAGE_TREATMENT} returnPath="/" />} />
           <Route path="/book/faceliftv2" element={<BookFaceliftV2 />} />
           <Route path="/book/carbon-peeling" element={<BookCarbonPeeling />} />
           <Route path="/book/led-cryo" element={<BookLedCryo />} />

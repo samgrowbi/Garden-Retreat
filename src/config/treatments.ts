@@ -26,6 +26,8 @@ export interface BeforeAfterResult {
 export interface TreatmentConfig {
   /** URL slug, e.g. "led" or "led-cryo" */
   slug: string;
+  /** Optional booking destination for landing pages sharing a treatment slug. */
+  bookingPath?: string;
   /** Display label used in hero, technology, booking header */
   label: string;
   /** Hero heading lines (supports JSX-safe plain strings) */

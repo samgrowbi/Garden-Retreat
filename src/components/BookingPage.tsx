@@ -12,9 +12,10 @@ import { BRAND_NAME } from "@/config/brand";
 
 interface BookingPageProps {
   treatment: TreatmentConfig;
+  returnPath?: string;
 }
 
-const BookingPage = ({ treatment }: BookingPageProps) => {
+const BookingPage = ({ treatment, returnPath }: BookingPageProps) => {
   const navigate = useNavigate();
   const isMobile = useIsMobile();
   const booking = useAcuityBooking(undefined, isMobile, treatment);
@@ -47,7 +48,7 @@ const BookingPage = ({ treatment }: BookingPageProps) => {
         <div className="container mx-auto px-5 pt-3 pb-4">
           {/* Breadcrumb back link */}
           <button
-            onClick={() => navigate(`/${treatment.slug === "led" ? "" : treatment.slug}`)}
+            onClick={() => navigate(returnPath ?? `/${treatment.slug === "led" ? "" : treatment.slug}`)}
             className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-blue-600 hover:text-blue-700 font-medium transition-colors mb-2 group"
           >
             <ArrowLeft className="h-3.5 w-3.5 group-hover:-translate-x-0.5 transition-transform" />
