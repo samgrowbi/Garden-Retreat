@@ -8,7 +8,7 @@ import { StickyCTA } from "@/components/StickyCTA";
 import { ExitIntentPopup } from "@/components/ExitIntentPopup";
 import { Toaster } from "sonner";
 import { useBookingNavigation } from "@/hooks/useBookingNavigation";
-import { TreatmentProvider } from "@/context/TreatmentContext";
+import { TreatmentProvider, useTreatment } from "@/context/TreatmentContext";
 import { FACELIFT_TREATMENT, type TreatmentConfig } from "@/config/treatments";
 import { BRAND_NAME } from "@/config/brand";
 
@@ -28,7 +28,8 @@ const FAQ = lazy(() => import("@/components/FAQ").then(m => ({ default: m.FAQ })
 const Footer = lazy(() => import("@/components/Footer").then(m => ({ default: m.Footer })));
 
 const FaceliftInner = () => {
-  useEffect(() => { document.title = `${BRAND_NAME} | ${FACELIFT_TREATMENT.label}`; }, []);
+  const { label } = useTreatment();
+  useEffect(() => { document.title = `${BRAND_NAME} | ${label}`; }, [label]);
   const { openBooking } = useBookingNavigation();
 
   return (

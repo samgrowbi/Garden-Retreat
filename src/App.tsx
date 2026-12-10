@@ -23,6 +23,7 @@ import Admin from "./pages/Admin";
 import Quiz from "./pages/Quiz";
 import BookingPage from "./components/BookingPage";
 import { HOMEPAGE_TREATMENT } from "./config/homepage";
+import { TRIPLE_LIFT_TREATMENT } from "./config/tripleLift";
 
 const queryClient = new QueryClient();
 
@@ -36,6 +37,7 @@ const App = () => (
           <Route path="/" element={<Facelift treatment={HOMEPAGE_TREATMENT} />} />
           <Route path="/facelift" element={<Facelift />} />
           <Route path="/faceliftv2" element={<FaceliftV2 />} />
+          <Route path="/triple-lift" element={<Facelift treatment={TRIPLE_LIFT_TREATMENT} />} />
           <Route path="/instant-lift" element={<Navigate to="/" replace />} />
           <Route path="/led" element={<Index />} />
           <Route path="/led-cryo" element={<LedCryo />} />
@@ -44,6 +46,7 @@ const App = () => (
           <Route path="/book/led" element={<BookLed />} />
           <Route path="/book/facelift" element={<BookFacelift />} />
           <Route path="/book/homepage" element={<BookingPage treatment={HOMEPAGE_TREATMENT} returnPath="/" />} />
+          <Route path="/book/triple-lift" element={<BookingPage treatment={TRIPLE_LIFT_TREATMENT} />} />
           <Route path="/book/faceliftv2" element={<BookFaceliftV2 />} />
           <Route path="/book/carbon-peeling" element={<BookCarbonPeeling />} />
           <Route path="/book/led-cryo" element={<BookLedCryo />} />

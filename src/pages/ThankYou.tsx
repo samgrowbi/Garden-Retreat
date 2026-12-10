@@ -109,6 +109,7 @@ export default function ThankYou() {
 
                 const slugToPath: Record<string, string> = {
                   facelift: "/",
+                  "triple-lift": "/triple-lift",
                   led: "/led",
                   "led-cryo": "/led-cryo",
                   "body-sculpting": "/body-sculpting",

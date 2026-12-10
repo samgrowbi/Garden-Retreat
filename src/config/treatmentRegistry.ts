@@ -7,10 +7,12 @@ import {
   CARBON_PEELING_TREATMENT,
   TreatmentConfig,
 } from "./treatments";
+import { TRIPLE_LIFT_TREATMENT } from "./tripleLift";
 
 const treatments: Record<string, TreatmentConfig> = {
   facelift: FACELIFT_TREATMENT,
   faceliftv2: FACELIFT_V2_TREATMENT,
+  "triple-lift": TRIPLE_LIFT_TREATMENT,
   led: LED_TREATMENT,
   "led-cryo": LED_CRYO_TREATMENT,
   "body-sculpting": BODY_SCULPTING_TREATMENT,
@@ -83,6 +85,7 @@ function policyField(acuityFieldId: number): IntakeField {
 }
 
 export const TREATMENT_INTAKE_FIELDS: Record<string, IntakeField[]> = {
+  "triple-lift": [CONCERNS_FIELD, AGE_FIELD, policyField(18308879), SMS_CONSENT_FIELD],
   faceliftv2: [CONCERNS_FIELD, AGE_FIELD, policyField(18308879), SMS_CONSENT_FIELD],
   facelift: [CONCERNS_FIELD, AGE_FIELD, policyField(18308879), SMS_CONSENT_FIELD],
   led: [CONCERNS_FIELD, AGE_FIELD, policyField(15671088), SMS_CONSENT_FIELD],

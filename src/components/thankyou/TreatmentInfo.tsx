@@ -11,6 +11,10 @@ const treatmentDescriptions: Record<string, { noteLine: string; description: str
     noteLine: "It is a real, results-driven treatment performed by trained professionals who specialize in advanced skincare technology.",
     description: "Our Non Surgical Face Lift treatment delivers specific wavelengths of light energy into the skin's deeper layers, activating the body's own natural healing process of collagen production and cellular repair. The treatment is entirely non-invasive, without heat, injectables, or foreign substances.",
   },
+  "triple-lift": {
+    noteLine: "It is a real, results-driven treatment performed by trained professionals who specialize in advanced skincare technology.",
+    description: "Our Triple Lift Facial delivers specific wavelengths of light energy into the skin's deeper layers, activating the body's own natural healing process of collagen production and cellular repair. The treatment is entirely non-invasive, without heat, injectables, or foreign substances.",
+  },
   "carbon-peeling": {
     noteLine: "It is a real, results-driven treatment performed by trained professionals who specialize in advanced skincare technology.",
     description: "Our Carbon Peeling treatment gently resurfaces the skin, refining pores and clearing congestion for a smoother, brighter complexion with no downtime.",

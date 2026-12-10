@@ -37,6 +37,8 @@ class HomepageAppointmentTest(unittest.TestCase):
                 ("/book/facelift", "101037476"),
                 ("/faceliftv2", "101150711"),
                 ("/book/faceliftv2", "101150711"),
+                ("/triple-lift", "101411119"),
+                ("/book/triple-lift", "101411119"),
                 ("/led", "91278961"),
                 ("/led-cryo", "91470109"),
                 ("/body-sculpting", "91470424"),
