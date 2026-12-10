@@ -38,6 +38,8 @@ export interface TreatmentConfig {
   };
   /** Hero subtitle */
   heroSubtitle: string;
+  /** Optional hero H2 override when different from treatment label */
+  heroLabel?: string;
   /** Hero video URL */
   heroVideoUrl: string;
   /** Pricing */

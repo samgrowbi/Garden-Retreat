@@ -16,6 +16,7 @@ export const TRIPLE_LIFT_TREATMENT: TreatmentConfig = {
   ...FACELIFT_TREATMENT,
   slug: "triple-lift",
   label: TRIPLE_LIFT_LABEL,
+  heroLabel: "With Triple Lift Facial Treatment",
   heroTitle: { line1: "Triple", highlight: "Lift", line2: "Facial" },
   appointmentTypeId: "101411119",
   technologyDescription: FACELIFT_TREATMENT.technologyDescription.map(rename),
