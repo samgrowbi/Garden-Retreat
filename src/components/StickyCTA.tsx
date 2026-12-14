@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { Button } from "./ui/button";
 import { Calendar } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
@@ -69,6 +69,26 @@ export function StickyCTA({ onBookingClick }: StickyCTAProps) {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Publish the bar's height as --sticky-cta-h so the footer can add matching
+  // bottom padding and its last line is never hidden behind this fixed bar.
+  const barObserver = useRef<ResizeObserver | null>(null);
+  const barRef = useCallback((node: HTMLDivElement | null) => {
+    barObserver.current?.disconnect();
+    barObserver.current = null;
+    if (!node) return;
+    const setHeight = () =>
+      document.documentElement.style.setProperty("--sticky-cta-h", `${node.offsetHeight}px`);
+    setHeight();
+    barObserver.current = new ResizeObserver(setHeight);
+    barObserver.current.observe(node);
+  }, []);
+  useEffect(() => {
+    return () => {
+      barObserver.current?.disconnect();
+      document.documentElement.style.removeProperty("--sticky-cta-h");
+    };
+  }, []);
+
   const [bookingInView, setBookingInView] = useState(false);
   useEffect(() => {
     const el = document.getElementById("inline-booking-section");
@@ -85,6 +105,7 @@ export function StickyCTA({ onBookingClick }: StickyCTAProps) {
     <AnimatePresence>
       {isVisible && !bookingInView && (
         <motion.div
+          ref={barRef}
           initial={{ y: 100, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 100, opacity: 0 }}
