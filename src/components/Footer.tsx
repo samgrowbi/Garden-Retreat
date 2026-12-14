@@ -18,7 +18,13 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-gray-900 text-white pt-8 pb-6" dir="ltr">
+    <footer
+      className="bg-gray-900 text-white pt-8"
+      // Extra bottom space equal to the sticky "Book Now" bar (set by StickyCTA) so the
+      // last footer line is never covered; falls back to the normal 1.5rem (pb-6).
+      style={{ paddingBottom: "calc(1.5rem + var(--sticky-cta-h, 0px))" }}
+      dir="ltr"
+    >
       <div className="container mx-auto px-5">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-12 items-start">
           {/* Brand Section */}
@@ -144,6 +150,19 @@ export function Footer() {
             <a href="#" className="hover:text-blue-400 transition-colors">Terms of Service</a>
           </div>
         </div>
+
+        {/* Agency credit */}
+        <p className="mt-4 text-center text-xs text-gray-500">
+          Marketing by{" "}
+          <a
+            href="https://growbi.co/"
+            target="_blank"
+            rel="noopener"
+            className="hover:text-blue-400 transition-colors"
+          >
+            GROWBI
+          </a>
+        </p>
       </div>
     </footer>
   );
